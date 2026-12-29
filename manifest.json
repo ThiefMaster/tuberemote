@@ -5,7 +5,10 @@
   "description": "Allow simple remote control through a local websocket server",
   "browser_specific_settings": {
     "gecko": {
-      "id": "tuberemote@aeum.net"
+      "id": "tuberemote@aeum.net",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "content_scripts": [
