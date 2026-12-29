@@ -13,7 +13,50 @@ const PLAYER_STATES = {
   5: STATE_STOPPED, // cued
 };
 
-function getPlayer() {
+class HTML5Player {
+  constructor(elem) {
+    this.elem = elem;
+  }
+
+  getPlayerState() {
+    if (this.elem.seeking) {
+      return 3; // buffering (== playing), not sure what is more correct and it doesn't matter
+    } else if (this.elem.currentTime === 0 || this.elem.currentTime === this.elem.duration) {
+      return 0; // stopped (at beginning/end)
+    } else if (this.elem.paused) {
+      return 2; // paused
+    } else {
+      return 1; // playing
+    }
+  }
+
+  playVideo() {
+    this.elem.play();
+  }
+
+  pauseVideo() {
+    this.elem.pause();
+  }
+
+  stopVideo() {
+    this.elem.pause();
+    this.elem.currentTime = 0;
+  }
+
+  getVolume() {
+    return Math.round(this.elem.volume * 100);
+  }
+
+  setVolume(volume) {
+    this.elem.volume = Math.max(0, Math.min(1, volume / 100));
+  }
+
+  seekBy(delta) {
+    this.elem.currentTime += delta;
+  }
+}
+
+function getYoutubePlayer() {
   // query by element and ID; otherwise we may end up getting the preview
   // player from the home page
   const elem = document.querySelector('ytd-player#ytd-player');
@@ -26,6 +69,15 @@ function getPlayer() {
     return null;
   }
   return elem.wrappedJSObject.getPlayer();
+}
+
+function getPlayer() {
+  if (location.hostname === 'www.youtube.com') {
+    return getYoutubePlayer();
+  } else {
+    const elems = document.querySelectorAll('video');
+    return elems.length === 1 ? new HTML5Player(elems[0]) : null;
+  }
 }
 
 function getPlayerState(player) {

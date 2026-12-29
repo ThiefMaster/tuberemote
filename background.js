@@ -5,10 +5,13 @@ const STATE_STOPPED = 'stopped';
 const STATE_PLAYING = 'playing';
 const STATE_PAUSED = 'paused';
 
-async function getActiveYoutubeTab() {
+async function getActiveVideoTab() {
   const tabs = await browser.tabs.query({
     active: true,
-    url: 'https://www.youtube.com/watch?*',
+    url: [
+      'https://www.youtube.com/watch?*',
+      'https://media.ccc.de/v/*'
+    ],
   });
   if (tabs.length === 0) {
     return null;
@@ -22,7 +25,7 @@ async function getActiveYoutubeTab() {
 }
 
 async function togglePlayback() {
-  const tab = await getActiveYoutubeTab();
+  const tab = await getActiveVideoTab();
   if (tab === null) {
     return null;
   }
@@ -30,7 +33,7 @@ async function togglePlayback() {
 }
 
 async function stopPlayback() {
-  const tab = await getActiveYoutubeTab();
+  const tab = await getActiveVideoTab();
   if (tab === null) {
     return null;
   }
@@ -38,7 +41,7 @@ async function stopPlayback() {
 }
 
 async function changeVolume(delta) {
-  const tab = await getActiveYoutubeTab();
+  const tab = await getActiveVideoTab();
   if (tab === null) {
     return null;
   }
@@ -46,7 +49,7 @@ async function changeVolume(delta) {
 }
 
 async function seekBy(delta) {
-  const tab = await getActiveYoutubeTab();
+  const tab = await getActiveVideoTab();
   if (tab === null) {
     return null;
   }
@@ -54,7 +57,7 @@ async function seekBy(delta) {
 }
 
 async function getStatus() {
-  const tab = await getActiveYoutubeTab();
+  const tab = await getActiveVideoTab();
   if (tab === null) {
     return null;
   }
