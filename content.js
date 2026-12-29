@@ -134,7 +134,7 @@ browser.runtime.onMessage.addListener(req => {
   const player = getPlayer();
   let state, volume;
   if (req.action === 'getStatus') {
-    state = getPlayerState(player)
+    state = getPlayerState(player);
     volume = player.getVolume();
   } else if (req.action === 'togglePlayback') {
     state = togglePlayback();
@@ -143,10 +143,10 @@ browser.runtime.onMessage.addListener(req => {
     state = stopPlayback();
     volume = player.getVolume();
   } else if (req.action === 'changeVolume') {
-    state = getPlayerState(player)
+    state = getPlayerState(player);
     volume = changeVolume(req.delta);
   } else if (req.action === 'seekBy') {
-    state = getPlayerState(player)
+    state = getPlayerState(player);
     volume = player.getVolume();
     seekBy(req.delta);
   }

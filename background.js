@@ -1,17 +1,11 @@
 'use strict';
 
 const STATE_OFFLINE = 'offline';
-const STATE_STOPPED = 'stopped';
-const STATE_PLAYING = 'playing';
-const STATE_PAUSED = 'paused';
 
 async function getActiveVideoTab() {
   const tabs = await browser.tabs.query({
     active: true,
-    url: [
-      'https://www.youtube.com/watch?*',
-      'https://media.ccc.de/v/*'
-    ],
+    url: ['https://www.youtube.com/watch?*', 'https://media.ccc.de/v/*'],
   });
   if (tabs.length === 0) {
     return null;
@@ -19,7 +13,9 @@ async function getActiveVideoTab() {
     return tabs[0].id;
   } else {
     console.warn('Found too many tabs');
-    tabs.forEach(t => console.log(t));
+    tabs.forEach(t => {
+      console.log(t);
+    });
     return null;
   }
 }

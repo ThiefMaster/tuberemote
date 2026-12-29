@@ -10,10 +10,7 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://www.youtube.com/*",
-        "https://media.ccc.de/v/*"
-      ],
+      "matches": ["https://www.youtube.com/*", "https://media.ccc.de/v/*"],
       "js": ["content.js"]
     }
   ],
